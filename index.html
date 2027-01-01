@@ -423,90 +423,163 @@
          * ==========================================================
          */
         const CONFIG = {
-            storeName: "ستريم بلس",
-            storeFullName: "ستريم بلس | StreamPlus",
-            // ضع رقم الواتساب بصيغة دولية بدون + أو مسافات (مثال لمصر: 201012345678)
-            whatsappNumber: "201000000000",
+            storeName: "Abanob IPTV",
+            storeFullName: "Abanob IPTV",
+            whatsappNumber: "201099870550",
 
             // قائمة السيرفرات المتاحة وكل سيرفر له عدة باقات
-            servers: [
-                {
-                    id: "falcon",
-                    name: "سيرفر فالكون (Falcon)",
-                    badge: "الأكثر مبيعاً",
-                    badgeColor: "from-amber-500 to-orange-500",
-                    icon: "fa-solid fa-feather-pointed",
-                    description: "أقوى سيرفر للمباريات والبطولات العالمية بدون تقطيع مع مكتبة أفلام ومسلسلات عربية وأجنبية ضخمة جداً.",
-                    features: [
-                        "أكثر من 15,000 قناة بث مباشر بجودة 4K / FHD",
-                        "مكتبة أفلام ومسلسلات محدثة يومياً (+50,000)",
-                        "ثبات عالي جداً وقت المباريات الكبرى",
-                        "يعمل على جميع الشاشات السمارت والهواتف"
-                    ],
-                    packages: [
-                        { id: "3m", label: "3 شهور", egp: 200, usd: 10 },
-                        { id: "6m", label: "6 شهور", egp: 350, usd: 18 },
-                        { id: "12m", label: "سنة (12 شهر)", egp: 600, usd: 30, bestValue: true }
-                    ]
-                },
-                {
-                    id: "smartx",
-                    name: "سيرفر سمارت إكس (Smart X)",
-                    badge: "جودة 4K حقيقية",
-                    badgeColor: "from-cyan-500 to-blue-600",
-                    icon: "fa-solid fa-bolt",
-                    description: "خيار ممتاز لأصحاب الشاشات الكبيرة والإنترنت المتوسط والضعيف بفضل تعدد الجودات وسرعة التنقل بين القنوات.",
-                    features: [
-                        "باقات رياضية وترفيهية كاملة بجميع الجودات",
-                        "سرعة فتح القناة وتقليب فوري بدون تأخير",
-                        "مصادر متعددة (Backup) لكل قناة رياضية مهمة",
-                        "تطبيق خاص وسهل الاستخدام على الأندرويد"
-                    ],
-                    packages: [
-                        { id: "3m", label: "3 شهور", egp: 180, usd: 9 },
-                        { id: "6m", label: "6 شهور", egp: 300, usd: 15 },
-                        { id: "12m", label: "سنة (12 شهر)", egp: 500, usd: 25, bestValue: true }
-                    ]
-                },
-                {
-                    id: "nova",
-                    name: "سيرفر نوڤا (Nova)",
-                    badge: "مكتبة ضخمة",
-                    badgeColor: "from-purple-500 to-pink-600",
-                    icon: "fa-solid fa-star",
-                    description: "السيرفر الأول لعشاق الأفلام والمسلسلات الحديثة، يضم أحدث إنتاجات المنصات العالمية بترجمة عربية احترافية.",
-                    features: [
-                        "أضخم مكتبة VOD (أفلام ومسلسلات عربية وأجنبية)",
-                        "قسم خاص للأطفال والكرتون المدبلج والمترجم",
-                        "تحديثات تلقائية يومية للحلقات الجديدة",
-                        "مستقر جداً على شبكات الواي فاي والبيانات"
-                    ],
-                    packages: [
-                        { id: "3m", label: "3 شهور", egp: 200, usd: 10 },
-                        { id: "6m", label: "6 شهور", egp: 300, usd: 20 },
-                        { id: "12m", label: "سنة (12 شهر)", egp: 500, usd: 25, bestValue: true }
-                    ]
-                },
-                {
-                    id: "orca",
-                    name: "سيرفر أوركا / أكوا (Orca)",
-                    badge: "اقتصادي ومستقر",
-                    badgeColor: "from-emerald-500 to-teal-600",
-                    icon: "fa-solid fa-shield-halved",
-                    description: "أفضل قيمة مقابل سعر مع أداء قوي ومستقر للقنوات الرياضية والترفيهية، مناسب للجميع.",
-                    features: [
-                        "أكثر من 10,000 قناة عربية وعالمية متنوعة",
-                        "مكتبة مسلسلات وأفلام مختارة بعناية",
-                        "سعر اقتصادي جداً مع ضمان كامل للمدة",
-                        "دعم فني متواصل لحل أي استفسار"
-                    ],
-                    packages: [
-                        { id: "3m", label: "3 شهور", egp: 150, usd: 8 },
-                        { id: "6m", label: "6 شهور", egp: 250, usd: 13 },
-                        { id: "12m", label: "سنة (12 شهر)", egp: 450, usd: 22, bestValue: true }
-                    ]
-                }
-            ],
+              servers: [
+                        {
+                          id: "lava-tv",
+                          name: "LAVA TV",
+                          icon: "🌋",
+                          color: "from-orange-500 to-red-600",
+                          logoUrl: "",
+                          tag: "الأكثر مبيعاً",
+                          description: "ثبات عالي وجودة 4K مع تحديثات يومية للقنوات والمكتبة.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        },
+                        {
+                          id: "nova-iptv",
+                          name: "Nova IPTV",
+                          icon: "⭐",
+                          color: "from-blue-500 to-indigo-600",
+                          logoUrl: "",
+                          tag: "جودة 4K",
+                          description: "مناسب للمباريات المباشرة والأفلام والمسلسلات المترجمة.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        },
+                        {
+                          id: "x-iptv",
+                          name: "X IPTV",
+                          icon: "✖️",
+                          color: "from-slate-600 to-zinc-800",
+                          logoUrl: "",
+                          tag: "سريع وخفيف",
+                          description: "يعمل بكفاءة عالية على مختلف سرعات الإنترنت.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        },
+                        {
+                          id: "mega-tv",
+                          name: "Mega TV",
+                          icon: "🚀",
+                          color: "from-purple-500 to-pink-600",
+                          logoUrl: "",
+                          tag: "مكتبة ضخمة",
+                          description: "تنوع كبير في القنوات الرياضية والترفيهية العالمية.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        },
+                        {
+                          id: "maven-tv",
+                          name: "Maven TV",
+                          icon: "👑",
+                          color: "from-amber-500 to-yellow-600",
+                          logoUrl: "",
+                          tag: "ثبات ممتاز",
+                          description: "سيرفر مستقر للقنوات المشفرة والعروض الحصرية.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        },
+                        {
+                          id: "marvel",
+                          name: "Marvel",
+                          icon: "⚡",
+                          color: "from-red-600 to-rose-700",
+                          logoUrl: "",
+                          tag: "بدون تقطيع",
+                          description: "مصمم لعشاق الرياضة والأفلام بجودات متعددة.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        },
+                        {
+                          id: "ninga",
+                          name: "Ninga",
+                          icon: "🥷",
+                          color: "from-emerald-500 to-teal-700",
+                          logoUrl: "",
+                          tag: "اقتصادي",
+                          description: "أداء قوي وسرعة في التنقل بين القنوات.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        },
+                        {
+                          id: "wink",
+                          name: "Wink",
+                          icon: "😉",
+                          color: "from-cyan-500 to-blue-600",
+                          logoUrl: "",
+                          tag: "عائلي",
+                          description: "واجهة مريحة وتنوع رائع لقنوات الأطفال والترفيه.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        },
+                        {
+                          id: "spider-tv",
+                          name: "Spider TV",
+                          icon: "🕸️",
+                          color: "from-red-500 to-slate-800",
+                          logoUrl: "",
+                          tag: "مشهور",
+                          description: "يدعم معظم الأجهزة والشاشات السمارت بكل سهولة.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        },
+                        {
+                          id: "mh-iptv",
+                          name: "MH IPTV",
+                          icon: "💎",
+                          color: "from-indigo-500 to-violet-700",
+                          logoUrl: "",
+                          tag: "احترافي",
+                          description: "سيرفر متكامل بأحدث الأفلام والمسلسلات العربية والأجنبية.",
+                          packages: [
+                            { name: "شهر", egp: 150, usd: 5 },
+                            { name: "3 شهور", egp: 350, usd: 12 },
+                            { name: "6 شهور", egp: 600, usd: 20 },
+                            { name: "سنة", egp: 1000, usd: 35 }
+                          ]
+                        }
+                      ],
 
             // قائمة برامج الشاشات السمارت (التفعيل الرسمي)
             smartApps: [
