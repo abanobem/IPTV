@@ -1,875 +1,453 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Abanob IPTV </title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome للأيقونات -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        darkbg: '#0b0f19',
-                        cardbg: '#131b2e',
-                        neoncyan: '#06b6d4',
-                        neonpurple: '#8b5cf6',
-                        waemerald: '#10b981',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #0b0f19;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-        /* تأثيرات الإضاءة النيون */
-        .glow-cyan {
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
-        }
-        .glow-purple {
-            box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
-        }
-        .text-gradient {
-            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .glass-nav {
-            background: rgba(11, 15, 25, 0.85);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .server-card {
-            background: linear-gradient(180deg, rgba(19, 27, 46, 0.95) 0%, rgba(15, 21, 37, 0.98) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .server-card:hover {
-            border-color: rgba(6, 182, 212, 0.45);
-            transform: translateY(-4px);
-            box-shadow: 0 15px 35px -10px rgba(6, 182, 212, 0.18);
-        }
-        .pkg-btn.active {
-            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
-            color: #ffffff;
-            border-color: transparent;
-            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35);
-        }
-        .filter-tab.active {
-            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
-            color: #ffffff;
-            border-color: transparent;
-        }
-        .bg-grid-pattern {
-            background-image: radial-gradient(rgba(6, 182, 212, 0.08) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-        .wa-float {
-            animation: pulse-ring 2.2s infinite;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abanob IPTV | سيرفرات وبرامج الشاشات السمارت</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b0f19;
+      color: #f8fafc;
+    }
+    .glass {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
 </head>
-<body class="bg-grid-pattern min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-    <!-- ==========================================
-         شريط التنقل العلوي (Sticky Navbar)
-         ========================================== -->
-    <header class="glass-nav sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-3">
-                <!-- الشعار -->
-                <a href="#home" class="flex items-center gap-3 shrink-0 group">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-neoncyan to-neonpurple flex items-center justify-center text-white text-xl shadow-lg group-hover:scale-105 transition">
-                        <i class="fa-solid fa-play"></i>
-                    </div>
-                    <div>
-                        <div id="nav-store-name" class="font-extrabold text-lg sm:text-xl leading-none text-white">ستريم بلس</div>
-                        <div class="text-[11px] text-cyan-400 font-semibold tracking-wider mt-0.5">STREAM PLUS IPTV</div>
-                    </div>
-                </a>
-
-                <!-- روابط التنقل (للكمبيوتر والتابلت) -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
-                    <a href="#home" class="hover:text-cyan-400 transition">الرئيسية</a>
-                    <a href="#servers" class="hover:text-cyan-400 transition">السيرفرات</a>
-                    <a href="#smart-apps" class="hover:text-cyan-400 transition">برامج الشاشات</a>
-                    <a href="#features" class="hover:text-cyan-400 transition">المميزات</a>
-                    <a href="#faq" class="hover:text-cyan-400 transition">الأسئلة الشائعة</a>
-                </nav>
-
-                <!-- محوّل العملة / المنطقة (مهم جداً) -->
-                <div class="flex items-center gap-2">
-                    <div class="bg-slate-900/90 border border-slate-700/80 p-1 rounded-xl flex items-center text-xs sm:text-sm font-bold" role="group" aria-label="اختيار المنطقة والعملة">
-                        <button onclick="setRegion('egp')" id="nav-btn-egp" class="region-toggle-egp px-2.5 sm:px-3.5 py-1.5 rounded-lg transition flex items-center gap-1.5 bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow">
-                            <span>🇪🇬</span>
-                            <span class="hidden sm:inline">داخل مصر</span>
-                            <span class="sm:hidden">مصر</span>
-                        </button>
-                        <button onclick="setRegion('usd')" id="nav-btn-usd" class="region-toggle-usd px-2.5 sm:px-3.5 py-1.5 rounded-lg transition flex items-center gap-1.5 text-slate-400 hover:text-white">
-                            <span>🌍</span>
-                            <span class="hidden sm:inline">خارج مصر ($)</span>
-                            <span class="sm:hidden">دولي $</span>
-                        </button>
-                    </div>
-
-                    <!-- زر القائمة للموبايل -->
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-200 hover:text-cyan-400 transition" aria-label="فتح القائمة">
-                        <i class="fa-solid fa-bars text-lg"></i>
-                    </button>
-                </div>
-            </div>
+  <!-- Header -->
+  <header class="sticky top-0 z-50 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/20">
+          📺
         </div>
-
-        <!-- قائمة الموبايل المنسدلة -->
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-[#0b0f19]/98 px-4 py-4 space-y-3">
-            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-semibold">الرئيسية</a>
-            <a href="#servers" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-semibold">السيرفرات والباقات</a>
-            <a href="#smart-apps" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-semibold">برامج الشاشات السمارت</a>
-            <a href="#features" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-semibold">لماذا تختارنا؟</a>
-            <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-semibold">الأسئلة الشائعة</a>
+        <div>
+          <h1 id="brandTitle" class="text-xl font-extrabold tracking-tight text-white">Abanob IPTV</h1>
+          <p class="text-xs text-slate-400">أقوى السيرفرات وتفعيل الشاشات السمارت</p>
         </div>
-    </header>
+      </div>
 
-    <!-- ==========================================
-         القسم الرئيسي (Hero Section)
-         ========================================== -->
-    <section id="home" class="relative pt-14 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
-        <!-- خلفيات ضوئية ناعمة -->
-        <div class="absolute top-0 right-1/4 w-72 h-72 bg-cyan-500/15 rounded-full blur-[100px] pointer-events-none"></div>
-        <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-purple-600/15 rounded-full blur-[110px] pointer-events-none"></div>
+      <!-- Navigation -->
+      <nav class="flex items-center gap-2 text-sm font-semibold">
+        <button onclick="switchTab('servers')" id="tab-servers" class="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 transition">
+          السيرفرات
+        </button>
+        <button onclick="switchTab('apps')" id="tab-apps" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">
+          برامج السمارت
+        </button>
+        <button onclick="switchTab('offers')" id="tab-offers" class="px-4 py-2 rounded-lg text-amber-400 hover:bg-amber-500/10 border border-amber-500/30 transition">
+          العروض الخاصة 🔥
+        </button>
+      </nav>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <!-- شارة علوية -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/70 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-semibold mb-6">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                تفعيل فوري خلال دقائق • متاح الدفع داخل وخارج مصر
-            </div>
+      <!-- Currency Toggle -->
+      <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700 text-xs font-bold">
+        <button onclick="setCurrency('egp')" id="btn-egp" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 transition">
+          داخل مصر (ج.م)
+        </button>
+        <button onclick="setCurrency('usd')" id="btn-usd" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
+          خارج مصر ($)
+        </button>
+      </div>
+    </div>
+  </header>
 
-            <!-- العنوان الرئيسي -->
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight sm:leading-[1.2] max-w-4xl mx-auto mb-6">
-                أقوى سيرفرات الـ <span class="text-gradient">IPTV</span><br>
-                وتفعيل برامج الشاشات السمارت
-            </h1>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
 
-            <!-- الوصف -->
-            <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto mb-9 leading-relaxed">
-                استمتع بمشاهدة كافة البطولات الرياضية العالمية، أحدث الأفلام والمسلسلات العربية والأجنبية بجودة
-                <span class="text-white font-bold">4K / FHD</span> وثبات فائق بدون تقطيع على جميع أجهزتك.
-            </p>
-
-            <!-- أزرار الدعوة لاتخاذ إجراء (CTAs) -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
-                <a href="#servers" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-base shadow-lg hover:shadow-cyan-500/30 hover:scale-[1.02] transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-server"></i>
-                    <span>تصفح السيرفرات والباقات</span>
-                </a>
-                <a href="#smart-apps" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/60 text-white font-bold text-base transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-tv text-cyan-400"></i>
-                    <span>برامج الشاشات السمارت</span>
-                </a>
-                <a id="hero-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/50 text-emerald-300 hover:text-white font-bold text-base transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    <span>تواصل واتساب</span>
-                </a>
-            </div>
-
-            <!-- إحصائيات الثقة -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
-                <div class="bg-cardbg/80 border border-slate-800/90 rounded-2xl p-5 backdrop-blur">
-                    <div class="text-2xl sm:text-3xl font-black text-cyan-400 mb-1">+15,000</div>
-                    <div class="text-xs sm:text-sm text-slate-300 font-semibold">قناة مشفرة ومفتوحة</div>
-                </div>
-                <div class="bg-cardbg/80 border border-slate-800/90 rounded-2xl p-5 backdrop-blur">
-                    <div class="text-2xl sm:text-3xl font-black text-purple-400 mb-1">+60,000</div>
-                    <div class="text-xs sm:text-sm text-slate-300 font-semibold">فيلم ومسلسل محدث يومياً</div>
-                </div>
-                <div class="bg-cardbg/80 border border-slate-800/90 rounded-2xl p-5 backdrop-blur">
-                    <div class="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">24/7</div>
-                    <div class="text-xs sm:text-sm text-slate-300 font-semibold">دعم فني متواصل</div>
-                </div>
-                <div class="bg-cardbg/80 border border-slate-800/90 rounded-2xl p-5 backdrop-blur">
-                    <div class="text-2xl sm:text-3xl font-black text-amber-400 mb-1">فوري</div>
-                    <div class="text-xs sm:text-sm text-slate-300 font-semibold">تفعيل سريع بعد الطلب</div>
-                </div>
-            </div>
+    <!-- Servers Section -->
+    <section id="section-servers" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">باقات السيرفرات</h2>
+          <p class="text-slate-400 text-sm">اختر السيرفر والمدة المناسبة لك واطلب فوراً عبر الواتساب</p>
         </div>
+        <input id="searchInput" type="text" placeholder="ابحث عن اسم السيرفر..." oninput="renderServers()"
+          class="w-full md:w-72 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm focus:outline-none focus:border-cyan-500">
+      </div>
+      <div id="serversGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- ==========================================
-         قسم السيرفرات المتاحة والباقات (IPTV Servers)
-         ========================================== -->
-    <section id="servers" class="py-16 sm:py-20 border-t border-slate-800/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- عنوان القسم -->
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-cyan-400 font-bold text-sm tracking-wide">اختر السيرفر المناسب لك</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 mb-4">السيرفرات المتاحة <span class="text-gradient">وباقات الاشتراك</span></h2>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    لدينا أقوى السيرفرات العالمية بأكثر من باقة (3 شهور، 6 شهور، سنة). اختر دولتك لعرض الأسعار المناسبة لك مباشرة.
-                </p>
-            </div>
-
-            <!-- شريط تبديل العملة داخل القسم (للوضوح) -->
-            <div class="flex flex-col items-center gap-5 mb-10">
-                <div class="inline-flex bg-slate-900 border border-slate-700/80 p-1.5 rounded-2xl shadow-xl">
-                    <button onclick="setRegion('egp')" class="region-toggle-egp px-5 sm:px-7 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow">
-                        <span>🇪🇬</span>
-                        <span>أسعار داخل مصر (ج.م)</span>
-                    </button>
-                    <button onclick="setRegion('usd')" class="region-toggle-usd px-5 sm:px-7 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-400 hover:text-white">
-                        <span>🌍</span>
-                        <span>أسعار خارج مصر ($)</span>
-                    </button>
-                </div>
-
-                <!-- فلاتر السيرفرات (يتم بناؤها ديناميكياً عبر JS) -->
-                <div id="server-filters" class="flex flex-wrap items-center justify-center gap-2.5"></div>
-            </div>
-
-            <!-- شبكة بطاقات السيرفرات (يتم بناؤها ديناميكياً عبر JS) -->
-            <div id="servers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"></div>
-        </div>
+    <!-- Smart TV Apps Section -->
+    <section id="section-apps" class="hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">تفعيل برامج الشاشات السمارت</h2>
+        <p class="text-slate-400 text-sm">تفعيل رسمي ومضمون لأشهر تطبيقات IPTV على جميع الشاشات</p>
+      </div>
+      <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- ==========================================
-         قسم تفعيل برامج الشاشات السمارت (Smart TV Apps)
-         ========================================== -->
-    <section id="smart-apps" class="py-16 sm:py-20 bg-slate-900/40 border-t border-slate-800/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-purple-400 font-bold text-sm tracking-wide">تفعيل رسمي ومضمون</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 mb-4">اشتراكات وتفعيل <span class="text-gradient">برامج الشاشات السمارت</span></h2>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    نوفر تفعيل رسمي لأشهر مشغلات الشاشات السمارت (سامسونج، LG، أندرويد TV) عن طريق الـ MAC Address بدون الحاجة لمغادرة منزلك.
-                </p>
-            </div>
-
-            <!-- شبكة برامج الشاشات (يتم بناؤها ديناميكياً عبر JS) -->
-            <div id="smart-apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    <!-- Special Offers Section -->
+    <section id="section-offers" class="hidden space-y-6">
+      <div class="rounded-2xl p-6 bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-red-500/20 border border-amber-500/40 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold mb-2">عروض لفترة محدودة</span>
+          <h2 class="text-2xl font-extrabold text-white">أقوى عروض التوفير من Abanob IPTV</h2>
+          <p class="text-slate-300 text-sm">باقات مجمعة بخصومات حقيقية لفترة محدودة</p>
         </div>
+        <div class="bg-slate-950/70 px-5 py-3 rounded-xl border border-amber-500/30 text-center">
+          <div class="text-xs text-slate-400 mb-1">ينتهي العرض خلال</div>
+          <div id="countdown" class="text-xl font-extrabold text-amber-400 tracking-widest">23:59:59</div>
+        </div>
+      </div>
+      <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- ==========================================
-         قسم المميزات (لماذا تختارنا؟)
-         ========================================== -->
-    <section id="features" class="py-16 sm:py-20 border-t border-slate-800/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-cyan-400 font-bold text-sm tracking-wide">جودة تستحق ثقتك</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">لماذا تختار <span class="text-gradient">متجرنا؟</span></h2>
-            </div>
+  </main>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 hover:border-cyan-500/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-white mb-2">ثبات بدون تقطيع</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">سيرفرات قوية بمضادات تقطيع متطورة تتحمل الضغط العالي وقت المباريات الكبرى.</p>
-                </div>
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-6 text-center text-sm text-slate-400">
+    <p>© 2027 <span class="text-white font-bold">Abanob IPTV</span> - للطلب والدعم الفني واتساب: <span dir="ltr" class="text-cyan-400 font-bold">01033870550</span></p>
+  </footer>
 
-                <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 hover:border-purple-500/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-film"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-white mb-2">جودة 4K / FHD</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">خيارات جودة متعددة (SD, HD, FHD, 4K) تناسب جميع سرعات الإنترنت داخل وخارج مصر.</p>
-                </div>
+  <!-- Floating WhatsApp Button -->
+  <a id="floatingWa" href="#" target="_blank" rel="noopener"
+     class="fixed bottom-5 left-5 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-2xl shadow-xl shadow-emerald-500/30 transition transform hover:scale-110"
+     title="تواصل واتساب">
+    💬
+  </a>
 
-                <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 hover:border-emerald-500/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-rocket"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-white mb-2">تفعيل فوري</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">بمجرد إرسال طلبك عبر الواتساب وتأكيد الدفع، يصلك كود التفعيل وبيانات التشغيل في دقائق.</p>
-                </div>
+  <script>
+    const CONFIG = {
+      brandName: "Abanob IPTV",
+      whatsappNumber: "201033870550",
+      servers: [
+        {
+          id: "lava-tv",
+          name: "LAVA TV",
+          icon: "🌋",
+          color: "from-orange-500 to-red-600",
+          logoUrl: "",
+          tag: "الأكثر مبيعاً",
+          description: "ثبات عالي وجودة 4K مع تحديثات يومية للقنوات والمكتبة.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        },
+        {
+          id: "nova-iptv",
+          name: "Nova IPTV",
+          icon: "⭐",
+          color: "from-blue-500 to-indigo-600",
+          logoUrl: "",
+          tag: "جودة 4K",
+          description: "مناسب للمباريات المباشرة والأفلام والمسلسلات المترجمة.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        },
+        {
+          id: "x-iptv",
+          name: "X IPTV",
+          icon: "✖️",
+          color: "from-slate-600 to-zinc-800",
+          logoUrl: "",
+          tag: "سريع وخفيف",
+          description: "يعمل بكفاءة عالية على مختلف سرعات الإنترنت.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        },
+        {
+          id: "mega-tv",
+          name: "Mega TV",
+          icon: "🚀",
+          color: "from-purple-500 to-pink-600",
+          logoUrl: "",
+          tag: "مكتبة ضخمة",
+          description: "تنوع كبير في القنوات الرياضية والترفيهية العالمية.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        },
+        {
+          id: "maven-tv",
+          name: "Maven TV",
+          icon: "👑",
+          color: "from-amber-500 to-yellow-600",
+          logoUrl: "",
+          tag: "ثبات ممتاز",
+          description: "سيرفر مستقر للقنوات المشفرة والعروض الحصرية.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        },
+        {
+          id: "marvel",
+          name: "Marvel",
+          icon: "⚡",
+          color: "from-red-600 to-rose-700",
+          logoUrl: "",
+          tag: "بدون تقطيع",
+          description: "مصمم لعشاق الرياضة والأفلام بجودات متعددة.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        },
+        {
+          id: "ninga",
+          name: "Ninga",
+          icon: "🥷",
+          color: "from-emerald-500 to-teal-700",
+          logoUrl: "",
+          tag: "اقتصادي",
+          description: "أداء قوي وسرعة في التنقل بين القنوات.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        },
+        {
+          id: "wink",
+          name: "Wink",
+          icon: "😉",
+          color: "from-cyan-500 to-blue-600",
+          logoUrl: "",
+          tag: "عائلي",
+          description: "واجهة مريحة وتنوع رائع لقنوات الأطفال والترفيه.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        },
+        {
+          id: "spider-tv",
+          name: "Spider TV",
+          icon: "🕸️",
+          color: "from-red-500 to-slate-800",
+          logoUrl: "",
+          tag: "مشهور",
+          description: "يدعم معظم الأجهزة والشاشات السمارت بكل سهولة.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        },
+        {
+          id: "mh-iptv",
+          name: "MH IPTV",
+          icon: "💎",
+          color: "from-indigo-500 to-violet-700",
+          logoUrl: "",
+          tag: "احترافي",
+          description: "سيرفر متكامل بأحدث الأفلام والمسلسلات العربية والأجنبية.",
+          packages: [
+            { name: "شهر", egp: 150, usd: 5 },
+            { name: "3 شهور", egp: 200, usd: 7 },
+            { name: "6 شهور", egp: 300, usd: 10 },
+            { name: "سنة", egp: 500, usd: 15 }
+          ]
+        }
+      ],
+      apps: [
+        { name: "IBO Player", icon: "📱", color: "from-blue-600 to-cyan-500", duration: "سنة / مدى الحياة", egp: 200, usd: 6, description: "أشهر وأسرع مشغل للشاشات السمارت." },
+        { name: "Bob Player", icon: "🎬", color: "from-purple-600 to-indigo-500", duration: "سنة", egp: 180, usd: 5, description: "واجهة سلسة ودعم ممتاز للقوائم الضخمة." },
+        { name: "SmartOne IPTV", icon: "🖥️", color: "from-emerald-600 to-teal-500", duration: "سنة / مدى الحياة", egp: 250, usd: 8, description: "مناسب لشاشات LG وSamsung وAndroid TV." },
+        { name: "Flix IPTV", icon: "🍿", color: "from-red-600 to-orange-500", duration: "مدى الحياة", egp: 300, usd: 9, description: "تفعيل مرة واحدة مع أداء مستقر." },
+        { name: "Set IPTV", icon: "⚙️", color: "from-slate-600 to-slate-800", duration: "مدى الحياة", egp: 300, usd: 9, description: "سهل الاستخدام ومتوافق مع معظم الأجهزة." }
+      ],
+      offers: [
+        { title: "سيرفر سنوي + تفعيل تطبيق سمارت", badge: "وفر 20%", oldEgp: 700, newEgp: 550, oldUsd: 22, newUsd: 17, desc: "اختر أي سيرفر لمدة سنة مع تفعيل تطبيق للشاشة السمارت." },
+        { title: "عرض السنتين VIP", badge: "الأكثر توفيراً", oldEgp: 1000, newEgp: 850, oldUsd: 30, newUsd: 25, desc: "اشتراك لمدة سنتين كاملتين بخصم خاص ودعم فني مستمر." },
+        { title: "عرض العائلة (جهازين)", badge: "خصم عائلي", oldEgp: 1000, newEgp: 800, oldUsd: 30, newUsd: 24, desc: "اشتراك سنوي لجهازين في نفس الوقت بسعر مخفض." }
+      ]
+    };
 
-                <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 hover:border-amber-500/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-headset"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-white mb-2">دعم فني متواصل</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">فريق دعم فني متواجد يومياً لمساعدتك في التثبيت والتشغيل على أي شاشة أو جهاز.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    let currentCurrency = "egp";
+    const selectedPackages = {};
+    CONFIG.servers.forEach(s => selectedPackages[s.id] = s.packages.length - 1); // Default: سنة
 
-    <!-- ==========================================
-         قسم الأسئلة الشائعة (FAQ Accordion)
-         ========================================== -->
-    <section id="faq" class="py-16 sm:py-20 bg-slate-900/40 border-t border-slate-800/70">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <span class="text-cyan-400 font-bold text-sm tracking-wide">إجابات سريعة</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">الأسئلة <span class="text-gradient">الشائعة</span></h2>
-            </div>
+    function formatPrice(egp, usd) {
+      return currentCurrency === "egp" ? `${egp} ج.م` : `$${usd}`;
+    }
 
-            <div class="space-y-4">
-                <!-- سؤال 1 -->
-                <div class="bg-cardbg border border-slate-800 rounded-2xl overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-cyan-400 transition">
-                        <span>كيفية الاشتراك واستلام السيرفر؟</span>
-                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-slate-800/60 pt-4">
-                        الأمر بسيط جداً! اختر السيرفر والباقة المناسبة لك ثم اضغط على زر "اطلب الآن عبر واتساب". سيفتح لك الواتساب برسالة جاهزة تحتوي على تفاصيل طلبك، وبعد إتمام الدفع نرسل لك بيانات الاشتراك وطريقة التشغيل فوراً.
-                    </div>
-                </div>
+    function waLink(text) {
+      return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    }
 
-                <!-- سؤال 2 -->
-                <div class="bg-cardbg border border-slate-800 rounded-2xl overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-cyan-400 transition">
-                        <span>هل يعمل الاشتراك على الشاشات السمارت والهواتف؟</span>
-                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-slate-800/60 pt-4">
-                        نعم، جميع سيرفراتنا تعمل على الشاشات السمارت (سامسونج، LG، سوني، وغيرها)، أجهزة أندرويد TV وتي في بوكس، هواتف الآيفون والأندرويد، وأجهزة الكمبيوتر واللابتوب.
-                    </div>
-                </div>
+    function setCurrency(cur) {
+      currentCurrency = cur;
+      document.getElementById("btn-egp").className = cur === "egp"
+        ? "px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 transition"
+        : "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
+      document.getElementById("btn-usd").className = cur === "usd"
+        ? "px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 transition"
+        : "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
+      renderServers();
+      renderApps();
+      renderOffers();
+    }
 
-                <!-- سؤال 3 -->
-                <div class="bg-cardbg border border-slate-800 rounded-2xl overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-cyan-400 transition">
-                        <span>ما هي طرق الدفع المتاحة داخل وخارج مصر؟</span>
-                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-slate-800/60 pt-4">
-                        <strong>داخل مصر:</strong> فودافون كاش (وجميع المحافظ الإلكترونية)، إنستاباي (InstaPay)، والتحويل البنكي.<br>
-                        <strong>خارج مصر:</strong> باي بال (PayPal)، بطاقات الفيزا والماستركارد، ويسترن يونيون، أو العملات الرقمية (USDT).
-                    </div>
-                </div>
+    function switchTab(tab) {
+      ["servers", "apps", "offers"].forEach(t => {
+        document.getElementById(`section-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.getElementById("tab-servers").className = tab === "servers"
+        ? "px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 transition"
+        : "px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition";
+      document.getElementById("tab-apps").className = tab === "apps"
+        ? "px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 transition"
+        : "px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition";
+      document.getElementById("tab-offers").className = tab === "offers"
+        ? "px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold transition"
+        : "px-4 py-2 rounded-lg text-amber-400 hover:bg-amber-500/10 border border-amber-500/30 transition";
+    }
 
-                <!-- سؤال 4 -->
-                <div class="bg-cardbg border border-slate-800 rounded-2xl overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-cyan-400 transition">
-                        <span>كيف يتم تفعيل برامج الشاشات السمارت (مثل IBO Player)؟</span>
-                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-slate-800/60 pt-4">
-                        بعد تثبيت التطبيق على شاشتك، ستجد على الشاشة رقم <strong>MAC Address</strong> و<strong>Device Key</strong>. أرسلهما لنا عبر الواتساب عند طلب التفعيل، وسيتم التفعيل الرسمي على جهازك خلال دقائق.
-                    </div>
-                </div>
+    function selectPackage(serverId, pkgIdx) {
+      selectedPackages[serverId] = pkgIdx;
+      renderServers();
+    }
 
-                <!-- سؤال 5 -->
-                <div class="bg-cardbg border border-slate-800 rounded-2xl overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-cyan-400 transition">
-                        <span>هل يوجد اشتراك تجريبي قبل الشراء؟</span>
-                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-slate-800/60 pt-4">
-                        بالتأكيد! يمكنك التواصل معنا عبر الواتساب لطلب تجربة مجانية للاطمئنان على ثبات السيرفر وجودة القنوات وملاءمته لسرعة الإنترنت لديك قبل الاشتراك.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    function renderServers() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("serversGrid");
+      const list = CONFIG.servers.filter(s => s.name.toLowerCase().includes(q));
 
-    <!-- ==========================================
-         التذييل (Footer)
-         ========================================== -->
-    <footer class="mt-auto border-t border-slate-800 bg-[#080b12] py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+      grid.innerHTML = list.map(server => {
+        const activeIdx = selectedPackages[server.id] ?? 0;
+        const activePkg = server.packages[activeIdx];
+        const priceText = formatPrice(activePkg.egp, activePkg.usd);
+        const iconHtml = server.logoUrl
+          ? `<img src="${server.logoUrl}" alt="${server.name}" class="w-12 h-12 rounded-xl object-cover shadow-md">`
+          : `<div class="w-12 h-12 rounded-xl bg-gradient-to-br ${server.color} flex items-center justify-center text-2xl shadow-md">${server.icon}</div>`;
+
+        const msg = `مرحباً ${CONFIG.brandName}، أريد الاشتراك في سيرفر: ${server.name}\nالمدة: ${activePkg.name}\nالسعر: ${priceText}`;
+
+        return `
+          <div class="glass rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-cyan-500/40 transition">
             <div>
-                <div id="footer-store-name" class="font-extrabold text-lg text-white">ستريم بلس | StreamPlus</div>
-                <p class="text-slate-400 text-sm mt-1">أقوى سيرفرات الـ IPTV وتفعيل برامج الشاشات السمارت بأفضل الأسعار داخل وخارج مصر.</p>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  ${iconHtml}
+                  <div>
+                    <h3 class="text-lg font-extrabold text-white">${server.name}</h3>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-cyan-400 border border-slate-700">${server.tag}</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm text-slate-400 mb-4">${server.description}</p>
+              <div class="grid grid-cols-2 gap-2">
+                ${server.packages.map((p, idx) => `
+                  <button onclick="selectPackage('${server.id}', ${idx})"
+                    class="px-3 py-2 rounded-xl text-xs font-bold border transition ${idx === activeIdx
+                      ? 'bg-cyan-500/15 border-cyan-500 text-cyan-300'
+                      : 'bg-slate-900/60 border-slate-700/70 text-slate-300 hover:border-slate-500'}">
+                    <div>${p.name}</div>
+                    <div class="mt-0.5 text-white">${formatPrice(p.egp, p.usd)}</div>
+                  </button>
+                `).join("")}
+              </div>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400">
-                <a href="#home" class="hover:text-cyan-400 transition">الرئيسية</a>
-                <a href="#servers" class="hover:text-cyan-400 transition">السيرفرات</a>
-                <a href="#smart-apps" class="hover:text-cyan-400 transition">برامج الشاشات</a>
-                <a href="#faq" class="hover:text-cyan-400 transition">الأسئلة الشائعة</a>
+            <a href="${waLink(msg)}" target="_blank" rel="noopener"
+              class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-center font-bold text-sm transition">
+              اطلب الآن (${priceText}) عبر واتساب
+            </a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderApps() {
+      const grid = document.getElementById("appsGrid");
+      grid.innerHTML = CONFIG.apps.map(app => {
+        const priceText = formatPrice(app.egp, app.usd);
+        const msg = `مرحباً ${CONFIG.brandName}، أريد تفعيل تطبيق: ${app.name}\nالمدة: ${app.duration}\nالسعر: ${priceText}`;
+        return `
+          <div class="glass rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-cyan-500/40 transition">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${app.color} flex items-center justify-center text-2xl shadow-md">
+                  ${app.icon}
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-white">${app.name}</h3>
+                  <span class="text-xs text-slate-400">التفعيل: ${app.duration}</span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-400 mb-3">${app.description}</p>
+              <div class="text-xl font-extrabold text-cyan-400">${priceText}</div>
             </div>
-            <div class="text-xs text-slate-500">
-                © <span id="current-year"></span> جميع الحقوق محفوظة.
+            <a href="${waLink(msg)}" target="_blank" rel="noopener"
+              class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-center font-bold text-sm transition">
+              اطلب التفعيل عبر واتساب
+            </a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderOffers() {
+      const grid = document.getElementById("offersGrid");
+      grid.innerHTML = CONFIG.offers.map(o => {
+        const oldP = formatPrice(o.oldEgp, o.oldUsd);
+        const newP = formatPrice(o.newEgp, o.newUsd);
+        const msg = `مرحباً ${CONFIG.brandName}، أريد الاستفادة من عرض: ${o.title}\nالسعر بعد الخصم: ${newP}`;
+        return `
+          <div class="glass rounded-2xl p-5 border border-amber-500/30 flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-3">${o.badge}</span>
+              <h3 class="text-lg font-extrabold text-white mb-2">${o.title}</h3>
+              <p class="text-sm text-slate-400 mb-4">${o.desc}</p>
+              <div class="flex items-center gap-3">
+                <span class="text-2xl font-extrabold text-amber-400">${newP}</span>
+                <span class="text-sm text-slate-500 line-through">${oldP}</span>
+              </div>
             </div>
-        </div>
-    </footer>
+            <a href="${waLink(msg)}" target="_blank" rel="noopener"
+              class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-center font-extrabold text-sm transition">
+              احصل على العرض الآن
+            </a>
+          </div>
+        `;
+      }).join("");
+    }
 
-    <!-- زر الواتساب العائم -->
-    <a id="floating-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="wa-float fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl transition transform hover:scale-110" aria-label="تواصل معنا عبر واتساب">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+    // Countdown timer (24h loop)
+    let remaining = 24 * 3600 - 1;
+    setInterval(() => {
+      remaining = remaining > 0 ? remaining - 1 : 24 * 3600 - 1;
+      const h = String(Math.floor(remaining / 3600)).padStart(2, "0");
+      const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      const el = document.getElementById("countdown");
+      if (el) el.textContnt = `${h}:${m}:${s}`;
+    }, 1000);
 
-    <!-- ==========================================================
-         منطقة الإعدادات والبرمجة (عدّل بيانات متجرك من هنا فقط!)
-         ========================================================== -->
-    <script>
-        /**
-         * ==========================================================
-         *  لوحة إعدادات المتجر (CONFIG)
-         *  يمكنك تعديل اسم المتجر، رقم الواتساب، السيرفرات، الباقات،
-         *  الأسعار (داخل مصر وخارج مصر)، وبرامج الشاشات بسهولة من هنا.
-         * ==========================================================
-         */
-        const CONFIG = {
-            storeName: "Abanob IPTV",
-            storeFullName: "Abanob IPTV",
-            whatsappNumber: "201099870550",
-
-            // قائمة السيرفرات المتاحة وكل سيرفر له عدة باقات
-              servers: [
-                        {
-                          id: "lava-tv",
-                          name: "LAVA TV",
-                          icon: "🌋",
-                          color: "from-orange-500 to-red-600",
-                          logoUrl: "",
-                          tag: "الأكثر مبيعاً",
-                          description: "ثبات عالي وجودة 4K مع تحديثات يومية للقنوات والمكتبة.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        },
-                        {
-                          id: "nova-iptv",
-                          name: "Nova IPTV",
-                          icon: "⭐",
-                          color: "from-blue-500 to-indigo-600",
-                          logoUrl: "",
-                          tag: "جودة 4K",
-                          description: "مناسب للمباريات المباشرة والأفلام والمسلسلات المترجمة.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        },
-                        {
-                          id: "x-iptv",
-                          name: "X IPTV",
-                          icon: "✖️",
-                          color: "from-slate-600 to-zinc-800",
-                          logoUrl: "",
-                          tag: "سريع وخفيف",
-                          description: "يعمل بكفاءة عالية على مختلف سرعات الإنترنت.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        },
-                        {
-                          id: "mega-tv",
-                          name: "Mega TV",
-                          icon: "🚀",
-                          color: "from-purple-500 to-pink-600",
-                          logoUrl: "",
-                          tag: "مكتبة ضخمة",
-                          description: "تنوع كبير في القنوات الرياضية والترفيهية العالمية.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        },
-                        {
-                          id: "maven-tv",
-                          name: "Maven TV",
-                          icon: "👑",
-                          color: "from-amber-500 to-yellow-600",
-                          logoUrl: "",
-                          tag: "ثبات ممتاز",
-                          description: "سيرفر مستقر للقنوات المشفرة والعروض الحصرية.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        },
-                        {
-                          id: "marvel",
-                          name: "Marvel",
-                          icon: "⚡",
-                          color: "from-red-600 to-rose-700",
-                          logoUrl: "",
-                          tag: "بدون تقطيع",
-                          description: "مصمم لعشاق الرياضة والأفلام بجودات متعددة.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        },
-                        {
-                          id: "ninga",
-                          name: "Ninga",
-                          icon: "🥷",
-                          color: "from-emerald-500 to-teal-700",
-                          logoUrl: "",
-                          tag: "اقتصادي",
-                          description: "أداء قوي وسرعة في التنقل بين القنوات.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        },
-                        {
-                          id: "wink",
-                          name: "Wink",
-                          icon: "😉",
-                          color: "from-cyan-500 to-blue-600",
-                          logoUrl: "",
-                          tag: "عائلي",
-                          description: "واجهة مريحة وتنوع رائع لقنوات الأطفال والترفيه.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        },
-                        {
-                          id: "spider-tv",
-                          name: "Spider TV",
-                          icon: "🕸️",
-                          color: "from-red-500 to-slate-800",
-                          logoUrl: "",
-                          tag: "مشهور",
-                          description: "يدعم معظم الأجهزة والشاشات السمارت بكل سهولة.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        },
-                        {
-                          id: "mh-iptv",
-                          name: "MH IPTV",
-                          icon: "💎",
-                          color: "from-indigo-500 to-violet-700",
-                          logoUrl: "",
-                          tag: "احترافي",
-                          description: "سيرفر متكامل بأحدث الأفلام والمسلسلات العربية والأجنبية.",
-                          packages: [
-                            { name: "شهر", egp: 150, usd: 5 },
-                            { name: "3 شهور", egp: 350, usd: 12 },
-                            { name: "6 شهور", egp: 600, usd: 20 },
-                            { name: "سنة", egp: 1000, usd: 35 }
-                          ]
-                        }
-                      ],
-
-            // قائمة برامج الشاشات السمارت (التفعيل الرسمي)
-            smartApps: [
-                {
-                    id: "ibo",
-                    name: "IBO Player",
-                    duration: "تفعيل رسمي لمدة سنة",
-                    icon: "fa-solid fa-tv",
-                    color: "from-cyan-500 to-blue-600",
-                    description: "أسرع وأفضل مشغل لشاشات سامسونج و LG وأندرويد TV، يدعم جميع قوائم التشغيل بواجهة سلسة.",
-                    egp: 250,
-                    usd: 10
-                },
-                {
-                    id: "bob",
-                    name: "BOB Player",
-                    duration: "تفعيل رسمي لمدة سنة",
-                    icon: "fa-solid fa-clapperboard",
-                    color: "from-purple-500 to-indigo-600",
-                    description: "تطبيق أنيق ومستقر جداً يدعم عرض الأفلام والمسلسلات بتصنيفات مرتبة وسرعة عالية.",
-                    egp: 250,
-                    usd: 10
-                },
-                {
-                    id: "smartone",
-                    name: "SmartOne IPTV",
-                    duration: "تفعيل رسمي لمدة سنة",
-                    icon: "fa-solid fa-display",
-                    color: "from-emerald-500 to-teal-600",
-                    description: "مشغل خفيف وموثوق لجميع الشاشات الذكية مع دعم كامل للترجمة العربية وتبديل القنوات السريع.",
-                    egp: 300,
-                    usd: 12
-                },
-                {
-                    id: "smarters",
-                    name: "Duplex / Smarters Pro",
-                    duration: "تفعيل رسمي / سنة",
-                    icon: "fa-solid fa-circle-play",
-                    color: "from-amber-500 to-orange-600",
-                    description: "من أشهر التطبيقات العالمية لسهولة استخدامه ودعمه لأغلب الشاشات السمارت وأجهزة الأندرويد.",
-                    egp: 200,
-                    usd: 9
-                }
-            ]
-        };
-
-        // حالة التطبيق الحالية
-        let currentRegion = 'egp'; // 'egp' أو 'usd'
-        let activeServerFilter = 'all'; // 'all' أو id السيرفر
-        const selectedPackages = {}; // لحفظ الباقة المختارة لكل سيرفر
-
-        // تهيئة الباقة الافتراضية (السنة) لكل سيرفر
-        CONFIG.servers.forEach(s => {
-            const best = s.packages.find(p => p.bestValue) || s.packages[s.packages.length - 1];
-            selectedPackages[s.id] = best.id;
-        });
-
-        // تنسيق السعر حسب المنطقة المختارة
-        function formatPrice(item) {
-            if (currentRegion === 'egp') {
-                return `${item.egp} ج.م`;
-            }
-            return `$${item.usd}`;
-        }
-
-        // اسم المنطقة للرسالة
-        function getRegionLabel() {
-            return currentRegion === 'egp' ? 'داخل مصر (ج.م)' : 'خارج مصر ($)';
-        }
-
-        // إنشاء رابط واتساب مع رسالة جاهزة
-        function createWaUrl(message) {
-            const cleanNumber = CONFIG.whatsappNumber.replace(/\D/g, '');
-            return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
-        }
-
-        // تبديل المنطقة (داخل مصر / خارج مصر)
-        function setRegion(region) {
-            currentRegion = region;
-
-            // تحديث شكل جميع أزرار التبديل في الصفحة
-            document.querySelectorAll('.region-toggle-egp').forEach(btn => {
-                if (region === 'egp') {
-                    btn.classList.add('bg-gradient-to-r', 'from-cyan-500', 'to-purple-600', 'text-white', 'shadow');
-                    btn.classList.remove('text-slate-400', 'hover:text-white');
-                } else {
-                    btn.classList.remove('bg-gradient-to-r', 'from-cyan-500', 'to-purple-600', 'text-white', 'shadow');
-                    btn.classList.add('text-slate-400', 'hover:text-white');
-                }
-            });
-
-            document.querySelectorAll('.region-toggle-usd').forEach(btn => {
-                if (region === 'usd') {
-                    btn.classList.add('bg-gradient-to-r', 'from-cyan-500', 'to-purple-600', 'text-white', 'shadow');
-                    btn.classList.remove('text-slate-400', 'hover:text-white');
-                } else {
-                    btn.classList.remove('bg-gradient-to-r', 'from-cyan-500', 'to-purple-600', 'text-white', 'shadow');
-                    btn.classList.add('text-slate-400', 'hover:text-white');
-                }
-            });
-
-            // إعادة رسم السيرفرات وبرامج الشاشات بالأسعار الجديدة فوراً
-            renderServers();
-            renderSmartApps();
-        }
-
-        // تصفية السيرفرات المعروضة
-        function setServerFilter(filterId) {
-            activeServerFilter = filterId;
-            renderServerFilters();
-            renderServers();
-        }
-
-        // اختيار باقة داخل كارت سيرفر معين
-        function selectServerPackage(serverId, pkgId) {
-            selectedPackages[serverId] = pkgId;
-            renderServers();
-        }
-
-        // رسم أزرار فلاتر السيرفرات
-        function renderServerFilters() {
-            const container = document.getElementById('server-filters');
-            let html = `
-                <button onclick="setServerFilter('all')" class="filter-tab ${activeServerFilter === 'all' ? 'active' : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-cyan-500/50'} border px-4 py-2 rounded-xl text-sm font-bold transition">
-                    جميع السيرفرات (${CONFIG.servers.length})
-                </button>
-            `;
-            CONFIG.servers.forEach(s => {
-                const isActive = activeServerFilter === s.id;
-                html += `
-                    <button onclick="setServerFilter('${s.id}')" class="filter-tab ${isActive ? 'active' : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-cyan-500/50'} border px-4 py-2 rounded-xl text-sm font-bold transition">
-                        ${s.name.split('(')[0].trim()}
-                    </button>
-                `;
-            });
-            container.innerHTML = html;
-        }
-
-        // رسم بطاقات السيرفرات
-        function renderServers() {
-            const grid = document.getElementById('servers-grid');
-            const list = activeServerFilter === 'all'
-                ? CONFIG.servers
-                : CONFIG.servers.filter(s => s.id === activeServerFilter);
-
-            grid.className = list.length === 1
-                ? 'grid grid-cols-1 max-w-2xl mx-auto gap-6 lg:gap-8'
-                : 'grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8';
-
-            grid.innerHTML = list.map(server => {
-                const activePkgId = selectedPackages[server.id];
-                const activePkg = server.packages.find(p => p.id === activePkgId) || server.packages[0];
-
-                const waMessage = `مرحباً، أرغب في الاشتراك في:\n• السيرفر: ${server.name}\n• الباقة: ${activePkg.label}\n• المنطقة: ${getRegionLabel()}\n• السعر: ${formatPrice(activePkg)}\n\nأرجو إرسال تفاصيل الدفع والتفعيل.`;
-
-                return `
-                    <div class="server-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-                        <div>
-                            <!-- رأس الكارت -->
-                            <div class="flex items-start justify-between gap-4 mb-4">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${server.badgeColor} flex items-center justify-center text-white text-xl shadow-lg shrink-0">
-                                        <i class="${server.icon}"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-xl font-extrabold text-white">${server.name}</h3>
-                                        <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r ${server.badgeColor} text-white">
-                                            ${server.badge}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <p class="text-slate-400 text-sm leading-relaxed mb-5">${server.description}</p>
-
-                            <!-- المميزات -->
-                            <ul class="space-y-2.5 mb-6">
-                                ${server.features.map(f => `
-                                    <li class="flex items-start gap-2.5 text-sm text-slate-200">
-                                        <i class="fa-solid fa-circle-check text-cyan-400 mt-1 shrink-0"></i>
-                                        <span>${f}</span>
-                                    </li>
-                                `).join('')}
-                            </ul>
-
-                            <!-- اختيار الباقة (3 شهور / 6 شهور / سنة) -->
-                            <div class="mb-6">
-                                <div class="text-xs font-bold text-slate-400 mb-2.5 flex items-center justify-between">
-                                    <span>اختر مدة الاشتراك:</span>
-                                    <span class="text-cyan-400">${getRegionLabel()}</span>
-                                </div>
-                                <div class="grid grid-cols-3 gap-2.5">
-                                    ${server.packages.map(pkg => {
-                                        const isSelected = pkg.id === activePkg.id;
-                                        return `
-                                            <button onclick="selectServerPackage('${server.id}', '${pkg.id}')" class="pkg-btn ${isSelected ? 'active' : 'bg-slate-900/90 text-slate-300 border-slate-700/80 hover:border-cyan-500/50'} border rounded-2xl p-3 text-center transition relative">
-                                                ${pkg.bestValue ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap shadow">الأوفر</span>` : ''}
-                                                <div class="text-xs font-bold mb-1">${pkg.label}</div>
-                                                <div class="text-sm sm:text-base font-black">${formatPrice(pkg)}</div>
-                                            </button>
-                                        `;
-                                    }).join('')}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- السعر النهائي وزر الطلب -->
-                        <div class="pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-                            <div class="text-center sm:text-right">
-                                <div class="text-xs text-slate-400">سعر باقة ${activePkg.label}</div>
-                                <div class="text-3xl font-black text-white">${formatPrice(activePkg)}</div>
-                            </div>
-                            <a href="${createWaUrl(waMessage)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 hover:scale-[1.02]">
-                                <i class="fa-brands fa-whatsapp text-lg"></i>
-                                <span>اطلب الآن عبر واتساب</span>
-                            </a>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // رسم بطاقات برامج الشاشات السمارت
-        function renderSmartApps() {
-            const grid = document.getElementById('smart-apps-grid');
-            grid.innerHTML = CONFIG.smartApps.map(app => {
-                const waMessage = `مرحباً، أرغب في تفعيل برنامج الشاشات السمارت:\n• التطبيق: ${app.name}\n• المدة: ${app.duration}\n• المنطقة: ${getRegionLabel()}\n• السعر: ${formatPrice(app)}\n\nسأقوم بإرسال الـ MAC Address و Device Key الآن.`;
-
-                return `
-                    <div class="server-card rounded-3xl p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${app.color} flex items-center justify-center text-white text-xl shadow-lg mb-4">
-                                <i class="${app.icon}"></i>
-                            </div>
-                            <h3 class="text-lg font-extrabold text-white mb-1">${app.name}</h3>
-                            <div class="text-xs font-semibold text-cyan-400 mb-3">${app.duration}</div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">${app.description}</p>
-                        </div>
-
-                        <div class="pt-4 border-t border-slate-800/80">
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="text-xs text-slate-400">سعر التفعيل</span>
-                                <span class="text-2xl font-black text-white">${formatPrice(app)}</span>
-                            </div>
-                            <a href="${createWaUrl(waMessage)}" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-md">
-                                <i class="fa-brands fa-whatsapp text-lg"></i>
-                                <span>اطلب التفعيل الآن</span>
-                            </a>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // التحكم في الأسئلة الشائعة (Accordion)
-        function toggleFaq(btn) {
-            const content = btn.nextElementSibling;
-            const icon = btn.querySelector('i');
-            const isHidden = content.classList.contains('hidden');
-
-            // إغلاق جميع الأسئلة الأخرى
-            document.querySelectorAll('.faq-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('#faq button i').forEach(ic => ic.classList.remove('rotate-180'));
-
-            if (isHidden) {
-                content.classList.remove('hidden');
-                icon.classList.add('rotate-180');
-            }
-        }
-
-        // التحكم في قائمة الموبايل
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        // تشغيل التهيئة عند تحميل الصفحة
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('nav-store-name').textContent = CONFIG.storeName;
-            document.getElementById('footer-store-name').textContent = CONFIG.storeFullName;
-            document.getElementById('current-year').textContent = new Date().getFullYear();
-
-            const generalWa = createWaUrl(`مرحباً ${CONFIG.storeName}، أريد الاستفسار عن اشتراكات الـ IPTV وتفعيل برامج الشاشات السمارت.`);
-            document.getElementById('hero-wa-btn').href = generalWa;
-            document.getElementById('floating-wa-btn').href = generalWa;
-
-            renderServerFilters();
-            renderServers();
-            renderSmartApps();
-        });
-    </script>
+    document.getElementById("floatingWa").href = waLink(`مرحباً ${CONFIG.brandName}، أريد الاستفسار عن الباقات المتاحة.`);
+    renderServers();
+    renderApps();
+    renderOffers();
+  </script>
 </body>
 </html>
