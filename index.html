@@ -36,23 +36,23 @@
 
       <!-- Navigation -->
       <nav class="flex items-center gap-2 text-sm font-semibold">
-        <button onclick="switchTab('servers')" id="tab-servers" class="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 transition">
+        <button type="button" onclick="switchTab('servers')" id="tab-servers" class="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 transition">
           السيرفرات
         </button>
-        <button onclick="switchTab('apps')" id="tab-apps" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">
+        <button type="button" onclick="switchTab('apps')" id="tab-apps" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">
           برامج السمارت
         </button>
-        <button onclick="switchTab('offers')" id="tab-offers" class="px-4 py-2 rounded-lg text-amber-400 hover:bg-amber-500/10 border border-amber-500/30 transition">
+        <button type="button" onclick="switchTab('offers')" id="tab-offers" class="px-4 py-2 rounded-lg text-amber-400 hover:bg-amber-500/10 border border-amber-500/30 transition">
           العروض الخاصة 🔥
         </button>
       </nav>
 
       <!-- Currency Toggle -->
       <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700 text-xs font-bold">
-        <button onclick="setCurrency('egp')" id="btn-egp" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 transition">
+        <button type="button" onclick="setCurrency('egp')" id="btn-egp" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 transition">
           داخل مصر (ج.م)
         </button>
-        <button onclick="setCurrency('usd')" id="btn-usd" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
+        <button type="button" onclick="setCurrency('usd')" id="btn-usd" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
           خارج مصر ($)
         </button>
       </div>
@@ -89,7 +89,7 @@
       <div class="rounded-2xl p-6 bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-red-500/20 border border-amber-500/40 flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
           <span class="inline-block px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold mb-2">عروض لفترة محدودة</span>
-          <h2 class="text-2xl font-extrabold text-white">أقوى عروض التوفير من Abanob IPTV</h2>
+          <h2 class="text-2xl font-extrabold text-white">أقوى عروض التوفير من <span id="offersBrand">Abanob IPTV</span></h2>
           <p class="text-slate-300 text-sm">باقات مجمعة بخصومات حقيقية لفترة محدودة</p>
         </div>
         <div class="bg-slate-950/70 px-5 py-3 rounded-xl border border-amber-500/30 text-center">
@@ -104,7 +104,7 @@
 
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 py-6 text-center text-sm text-slate-400">
-    <p>© 2027 <span class="text-white font-bold">Abanob IPTV</span> - للطلب والدعم الفني واتساب: <span dir="ltr" class="text-cyan-400 font-bold">01033870550</span></p>
+    <p>© 2027 <span id="footerBrand" class="text-white font-bold">Abanob IPTV</span> - للطلب والدعم الفني واتساب: <span id="footerPhone" dir="ltr" class="text-cyan-400 font-bold">01033870550</span></p>
   </footer>
 
   <!-- Floating WhatsApp Button -->
@@ -114,170 +114,20 @@
     💬
   </a>
 
+  <!-- Load External Data File -->
+  <script src="./data.js"></script>
+
+  <!-- App Logic -->
   <script>
-    const CONFIG = {
-      brandName: "Abanob IPTV",
-      whatsappNumber: "201099870550",
-      //darkLogoIds: ["lava-tv", "mh-iptv", "mega-tv"],
-      servers: [
-        {
-          id: "lava-tv",
-          name: "LAVA TV",
-          logoUrl: "./logos/servers/lava.png",
-          color: "from-orange-500 to-red-600",
-          tag: "الأكثر مبيعاً",
-          description: "ثبات عالي وجودة 4K مع تحديثات يومية للقنوات والمكتبة.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        },
-        {
-          id: "nova-iptv",
-          name: "Nova IPTV",
-          logoUrl: "./logos/servers/nova.png",
-          color: "from-blue-500 to-indigo-600",
-          tag: "جودة 4K",
-          description: "مناسب للمباريات المباشرة والأفلام والمسلسلات المترجمة.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        },
-        {
-          id: "x-iptv",
-          name: "X IPTV",
-          logoUrl: "./logos/servers/X.png",
-          color: "from-slate-600 to-zinc-800",
-          tag: "سريع وخفيف",
-          description: "يعمل بكفاءة عالية على مختلف سرعات الإنترنت.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        },
-        {
-          id: "mega-tv",
-          name: "Mega TV",
-          logoUrl: "./logos/servers/mega.png",
-          color: "from-purple-500 to-pink-600",
-          tag: "مكتبة ضخمة",
-          description: "تنوع كبير في القنوات الرياضية والترفيهية العالمية.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        },
-        {
-          id: "maven-tv",
-          name: "Maven TV",
-          logoUrl: "./logos/servers/maven.png",
-          color: "from-amber-500 to-yellow-600",
-          tag: "ثبات ممتاز",
-          description: "سيرفر مستقر للقنوات المشفرة والعروض الحصرية.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        },
-        {
-          id: "marvel",
-          name: "Marvel",
-          logoUrl: "./logos/servers/marvel.png",
-          color: "from-red-600 to-rose-700",
-          tag: "بدون تقطيع",
-          description: "مصمم لعشاق الرياضة والأفلام بجودات متعددة.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        },
-        {
-          id: "ninga",
-          name: "Ninga",
-          logoUrl: "./logos/servers/ninja.png",
-          color: "from-emerald-500 to-teal-700",
-          tag: "اقتصادي",
-          description: "أداء قوي وسرعة في التنقل بين القنوات.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        },
-        {
-          id: "wink",
-          name: "Wink",
-          logoUrl: "./logos/servers/wink.png",
-          color: "from-cyan-500 to-blue-600",
-          tag: "عائلي",
-          description: "واجهة مريحة وتنوع رائع لقنوات الأطفال والترفيه.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        },
-        {
-          id: "spider-tv",
-          name: "Spider TV",
-          logoUrl: "./logos/servers/spider.png",
-          color: "from-red-500 to-slate-800",
-          tag: "مشهور",
-          description: "يدعم معظم الأجهزة والشاشات السمارت بكل سهولة.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        },
-        {
-          id: "mh-iptv",
-          name: "MH IPTV",
-          logoUrl: "./logos/servers/mh.png",
-          color: "from-indigo-500 to-violet-700",
-          tag: "احترافي",
-          description: "سيرفر متكامل بأحدث الأفلام والمسلسلات العربية والأجنبية.",
-          packages: [
-            { name: "شهر", egp: 150, usd: 5 },
-            { name: "3 شهور", egp: 200, usd: 7 },
-            { name: "6 شهور", egp: 300, usd: 10 },
-            { name: "سنة", egp: 500, usd: 15 }
-          ]
-        }
-      ],
-      apps: [
-        { id: "ibo", name: "IBO Player", logoUrl: "./logos/apps/ibo.png", color: "from-blue-600 to-cyan-500", duration: "سنة / مدى الحياة", egp: 200, usd: 6, description: "أشهر وأسرع مشغل للشاشات السمارت." },
-        { id: "bob", name: "Bob Player", logoUrl: "./logos/apps/bob.png", color: "from-purple-600 to-indigo-500", duration: "سنة", egp: 180, usd: 5, description: "واجهة سلسة ودعم ممتاز للقوائم الضخمة." },
-        { id: "smartone", name: "SmartOne IPTV", logoUrl: "./logos/apps/smartone.png", color: "from-emerald-600 to-teal-500", duration: "سنة / مدى الحياة", egp: 250, usd: 8, description: "مناسب لشاشات LG وSamsung وAndroid TV." },
-        { id: "flix", name: "Flix IPTV", logoUrl: "./logos/apps/flix.png", color: "from-red-600 to-orange-500", duration: "مدى الحياة", egp: 300, usd: 9, description: "تفعيل مرة واحدة مع أداء مستقر." },
-        { id: "set", name: "Set IPTV", logoUrl: "./logos/apps/set.png", color: "from-slate-600 to-slate-800", duration: "مدى الحياة", egp: 300, usd: 9, description: "سهل الاستخدام ومتوافق مع معظم الأجهزة." }
-      ],
-      offers: [
-        { title: "سيرفر سنوي + تفعيل تطبيق سمارت", posterUrl: "./posters/offers/offer-1.png", badge: "وفر 20%", oldEgp: 700, newEgp: 550, oldUsd: 22, newUsd: 17, desc: "اختر أي سيرفر لمدة سنة مع تفعيل تطبيق للشاشة السمارت." },
-        { title: "عرض السنتين VIP", posterUrl: "./posters/offers/offer-2.png", badge: "الأكثر توفيراً", oldEgp: 1000, newEgp: 850, oldUsd: 30, newUsd: 25, desc: "اشتراك لمدة سنتين كاملتين بخصم خاص ودعم فني مستمر." },
-        { title: "عرض العائلة (جهازين)", posterUrl: "./posters/offers/offer-3.png", badge: "خصم عائلي", oldEgp: 1000, newEgp: 800, oldUsd: 30, newUsd: 24, desc: "اشتراك سنوي لجهازين في نفس الوقت بسعر مخفض." }
-      ]
-    };
+    if (typeof CONFIG === "undefined") {
+      console.error("لم يتم العثور على ملف data.js. تأكد من وجوده بجانب index.html");
+    }
 
     let currentCurrency = "egp";
     const selectedPackages = {};
-    CONFIG.servers.forEach(s => selectedPackages[s.id] = s.packages.length - 1);
+    (CONFIG.servers || []).forEach(s => {
+      selectedPackages[s.id] = Math.max(0, (s.packages || []).length - 1);
+    });
 
     function formatPrice(egp, usd) {
       return currentCurrency === "egp" ? `${egp} ج.م` : `$${usd}`;
@@ -289,13 +139,16 @@
 
     function logoBlock(url, name, fallbackGradient, isDark) {
       const frameClass = isDark ? "bg-slate-950 border-slate-700" : "bg-white border-slate-200";
-      const initials = name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+      const words = String(name || "TV").trim().split(/\s+/);
+      const initials = words.map(w => w[0] || "").join("").slice(0, 2).toUpperCase() || "TV";
+      const safeUrl = String(url || "").replace(/"/g, "&quot;");
+
       return `
         <div class="relative w-14 h-14 rounded-xl ${frameClass} border flex items-center justify-center p-1.5 overflow-hidden shadow-md shrink-0">
-          <img src="${url}" alt="${name}" loading="lazy"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-               class="w-full h-full object-contain">
-          <div class="hidden w-full h-full rounded-lg bg-gradient-to-br ${fallbackGradient} items-center justify-center text-white font-extrabold text-sm">
+          <img src="${safeUrl}" alt="${name}"
+               onerror="this.remove();"
+               class="w-full h-full object-contain relative z-10">
+          <div class="absolute inset-1 rounded-lg bg-gradient-to-br ${fallbackGradient} flex items-center justify-center text-white font-extrabold text-sm">
             ${initials}
           </div>
         </div>
@@ -303,15 +156,16 @@
     }
 
     function posterBlock(url, alt) {
+      const safeUrl = String(url || "").replace(/"/g, "&quot;");
       return `
         <div class="relative w-full h-44 rounded-xl overflow-hidden bg-slate-900 border border-slate-800 mb-4">
-          <img src="${url}" alt="${alt}" loading="lazy"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-               class="w-full h-full object-cover">
-          <div class="hidden w-full h-full items-center justify-center text-sm font-bold text-slate-300 bg-gradient-to-br from-amber-500/20 via-slate-900 to-slate-950 px-4 text-center">
+          <img src="${safeUrl}" alt="${alt}"
+               onerror="this.remove();"
+               class="w-full h-full object-cover relative z-10">
+          <div class="absolute inset-0 flex items-center justify-center text-sm font-bold text-slate-300 bg-gradient-to-br from-amber-500/20 via-slate-900 to-slate-950 px-4 text-center">
             ${alt}
           </div>
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent z-20"></div>
         </div>
       `;
     }
@@ -350,15 +204,19 @@
     }
 
     function renderServers() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const searchEl = document.getElementById("searchInput");
       const grid = document.getElementById("serversGrid");
-      const list = CONFIG.servers.filter(s => s.name.toLowerCase().includes(q));
+      if (!grid) return;
+
+      const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+      const darkIds = CONFIG.darkLogoIds || [];
+      const list = (CONFIG.servers || []).filter(s => s.name.toLowerCase().includes(q));
 
       grid.innerHTML = list.map(server => {
         const activeIdx = selectedPackages[server.id] ?? 0;
-        const activePkg = server.packages[activeIdx];
+        const activePkg = server.packages[activeIdx] || server.packages[0];
         const priceText = formatPrice(activePkg.egp, activePkg.usd);
-        const isDark = CONFIG.darkLogoIds.includes(server.id);
+        const isDark = darkIds.includes(server.id);
         const msg = `مرحباً ${CONFIG.brandName}، أريد الاشتراك في سيرفر: ${server.name}\nالمدة: ${activePkg.name}\nالسعر: ${priceText}`;
 
         return `
@@ -374,7 +232,7 @@
               <p class="text-sm text-slate-400 mb-4">${server.description}</p>
               <div class="grid grid-cols-2 gap-2">
                 ${server.packages.map((p, idx) => `
-                  <button onclick="selectPackage('${server.id}', ${idx})"
+                  <button type="button" onclick="selectPackage('${server.id}', ${idx})"
                     class="px-3 py-2 rounded-xl text-xs font-bold border transition ${idx === activeIdx
                       ? 'bg-cyan-500/15 border-cyan-500 text-cyan-300'
                       : 'bg-slate-900/60 border-slate-700/70 text-slate-300 hover:border-slate-500'}">
@@ -395,7 +253,9 @@
 
     function renderApps() {
       const grid = document.getElementById("appsGrid");
-      grid.innerHTML = CONFIG.apps.map(app => {
+      if (!grid) return;
+
+      grid.innerHTML = (CONFIG.apps || []).map(app => {
         const priceText = formatPrice(app.egp, app.usd);
         const msg = `مرحباً ${CONFIG.brandName}، أريد تفعيل تطبيق: ${app.name}\nالمدة: ${app.duration}\nالسعر: ${priceText}`;
         return `
@@ -422,7 +282,9 @@
 
     function renderOffers() {
       const grid = document.getElementById("offersGrid");
-      grid.innerHTML = CONFIG.offers.map(o => {
+      if (!grid) return;
+
+      grid.innerHTML = (CONFIG.offers || []).map(o => {
         const oldP = formatPrice(o.oldEgp, o.oldUsd);
         const newP = formatPrice(o.newEgp, o.newUsd);
         const msg = `مرحباً ${CONFIG.brandName}، أريد الاستفادة من عرض: ${o.title}\nالسعر بعد الخصم: ${newP}`;
@@ -447,6 +309,14 @@
       }).join("");
     }
 
+    // Apply brand info from data.js
+    document.getElementById("brandTitle").textContent = CONFIG.brandName;
+    document.getElementById("offersBrand").textContent = CONFIG.brandName;
+    document.getElementById("footerBrand").textContent = CONFIG.brandName;
+    document.getElementById("footerPhone").textContent = CONFIG.displayPhone;
+    document.getElementById("floatingWa").href = waLink(`مرحباً ${CONFIG.brandName}، أريد الاستفسار عن الباقات المتاحة.`);
+
+    // Countdown timer (24h loop)
     let remaining = 24 * 3600 - 1;
     setInterval(() => {
       remaining = remaining > 0 ? remaining - 1 : 24 * 3600 - 1;
@@ -457,7 +327,7 @@
       if (el) el.textContent = `${h}:${m}:${s}`;
     }, 1000);
 
-    document.getElementById("floatingWa").href = waLink(`مرحباً ${CONFIG.brandName}، أريد الاستفسار عن الباقات المتاحة.`);
+    // Initial render
     renderServers();
     renderApps();
     renderOffers();
